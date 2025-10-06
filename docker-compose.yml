@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wallet_web
+    depends_on:
+      - wallet_db
+    ports:
+      - "8000:8080"
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://admin:admin@wallet_db:5432/postgres
+
+  wallet_db:
+    image: postgres:14
+    container_name: wallet_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
