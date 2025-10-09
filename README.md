@@ -16,20 +16,20 @@ Wallet Service — это REST API для управления кошелька�
 
 ### 📁 Структура проекта
 
-wallet/
-  app/
-    api/
-    wallets.py         # Маршруты API
-    models.py          # SQLAlchemy-модели
-    db.py              # Подключение к БД и инициализация
-    main.py            # Точка входа FastAPI-приложения
-  alembic/         # Конфигурация и миграции Alembic
-    versions/          # Автоматически сгенерированные миграции
-    env.py
-  Dockerfile
-  docker-compose.yml
-  alembic.ini
-  README.md
+>wallet/
+>  app/
+>    api/
+>    wallets.py         # Маршруты API
+>    models.py          # SQLAlchemy-модели
+>    db.py              # Подключение к БД и инициализация
+>    main.py            # Точка входа FastAPI-приложения
+>  alembic/         # Конфигурация и миграции Alembic
+>    versions/          # Автоматически сгенерированные миграции
+>    env.py
+>  Dockerfile
+>  docker-compose.yml
+>  alembic.ini
+>  README.md
 
 ### ⚙️ Установка и запуск через Docker
 
@@ -55,7 +55,7 @@ wallet/
 
 ### 📡 Пример API-запросов:
 
-Создать кошелёк:
+**Создать кошелёк:**
 _POST /wallets/
 Content-Type: application/json
 {
@@ -64,13 +64,13 @@ Content-Type: application/json
 
 
 
-Получить баланс:
+**Получить баланс:**
 _GET /wallets/user-123_
 
 
 
 
-Пополнить баланс:
+**Пополнить баланс:**
 _PATCH /wallets/user-123
 {
   "amount": 100.50
