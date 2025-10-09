@@ -1,38 +1,37 @@
-import os
 import sys
+import os
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config, pool
 from alembic import context
 
+# Добавляем проект в sys.path
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, BASE_DIR)
 
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if BASE_DIR not in sys.path:
-    sys.path.insert(0, BASE_DIR)
-
-print("ALEMBIC BASE_DIR =", BASE_DIR)
-print("FIRST items of sys.path =", sys.path[:5])
-print("FILES in BASE_DIR =", os.listdir(BASE_DIR))
-
+# Настройки Alembic
 config = context.config
 fileConfig(config.config_file_name)
 
-DATABASE_URL= "postgresql+psycopg2://admin:admin@localhost:5432/wallet"
-
+# Указываем URL базы
+DATABASE_URL = "postgresql+psycopg2://postgres:postgres@localhost:5432/wallet"
 config.set_main_option("sqlalchemy.url", DATABASE_URL)
 
-try:
-    from app.db import Base  
-    import app.models 
-except Exception as e:
-    print("ERROR IMPORTING app:", e)
-    raise
+# Импорт моделей
+from app.db import Base
+import app.models
 
 target_metadata = Base.metadata
 
 def run_migrations_offline():
     url = config.get_main_option("sqlalchemy.url")
-    context.configure(url=url, target_metadata=target_metadata, literal_binds=True)
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+    )
+
     with context.begin_transaction():
         context.run_migrations()
 
@@ -42,8 +41,10 @@ def run_migrations_online():
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
     )
+
     with connectable.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata)
+
         with context.begin_transaction():
             context.run_migrations()
 

@@ -1,15 +1,4 @@
 services:
-  web:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: wallet_web
-    depends_on:
-      - wallet_db
-    ports:
-      - "8000:8080"
-    environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@wallet_db:5432/postgres
 
   wallet_db:
     image: postgres:14
@@ -22,6 +11,18 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wallet_web
+    depends_on:
+      - wallet_db
+    ports:
+      - "8000:8080"
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@wallet_db:5432/postgres
 
 volumes:
   postgres_data:
