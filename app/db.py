@@ -2,10 +2,10 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 import os
 
-# Читаем строку подключения из переменной окружения (для локального теста можно прописать прямо)
+# Читаем строку подключения из переменной окружения
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql+psycopg2://admin:admin@wallet:5432/wallet"
+    "postgresql+psycopg2://postgres:postgres@wallet:5432/wallet"
 )
 
 # Создаём движок SQLAlchemy
@@ -17,7 +17,7 @@ SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 # Базовый класс для моделей
 Base = declarative_base()
 
-# Функция для получения сессии (используется в эндпоинтах)
+# Функция для получения сессии
 def get_db():
     db = SessionLocal()
     try:
