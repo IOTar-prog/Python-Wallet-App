@@ -2,7 +2,7 @@
 
 Wallet Service — это REST API для управления кошельками пользователей.
 Сервис позволяет создавать кошельки, получать информацию о балансе и изменять его.
-Проект построен на FastAPI, SQLAlchemy и PostgreSQL с использованием Alembic для миграций и pydantic для валидации данных.
+Проект построен на **FastAPI**, **SQLAlchemy** и **PostgreSQ**L с использованием **Alembic** для миграций и **Pydanti**c для валидации данных.
 
 ### Стек технологий:
 
@@ -13,23 +13,6 @@ Wallet Service — это REST API для управления кошелька�
 - PostgreSQL
 - Alembic (миграции БД)
 - Docker / Docker Compose
-
-### 📁 Структура проекта
-
->wallet/  
->  app/  
->    api/  
->    wallets.py         # Маршруты API  
->    models.py          # SQLAlchemy-модели  
->    db.py              # Подключение к БД и инициализация  
->    main.py            # Точка входа FastAPI-приложения  
->  alembic/         # Конфигурация и миграции Alembic  
->    versions/          # Автоматически сгенерированные миграции  
->    env.py  
->  Dockerfile  
->  docker-compose.yml  
->  alembic.ini  
->  README.md  
 
 ### ⚙️ Установка и запуск через Docker
 
