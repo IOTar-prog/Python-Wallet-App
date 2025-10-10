@@ -2,8 +2,10 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select, update
 from .models import Wallet
 
+
 def get_wallet(db: Session, wallet_uuid: str):
     return db.scalar(select(Wallet).where(Wallet.uuid == wallet_uuid))
+
 
 def create_wallet(db: Session, wallet_uuid: str):
     wallet = Wallet(uuid=wallet_uuid, balance=0)
@@ -11,6 +13,7 @@ def create_wallet(db: Session, wallet_uuid: str):
     db.commit()
     db.refresh(wallet)
     return wallet
+
 
 def update_wallet_balance(db: Session, wallet_uuid: str, amount: float, operation: str):
     wallet = get_wallet(db, wallet_uuid)
@@ -29,3 +32,10 @@ def update_wallet_balance(db: Session, wallet_uuid: str, amount: float, operatio
     db.commit()
     db.refresh(wallet)
     return wallet
+
+
+def delete_wallet(db: Session, wallet_uuid: str):
+    wallet = get_wallet(db, wallet_uuid)
+    db.delete(wallet)
+    db.commit()
+    return None
