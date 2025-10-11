@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
 from ..db import get_db
 from ..schemas import WalletResponse
 from ..crud import get_wallet, update_wallet_balance, create_wallet, delete_wallet
+import uuid
 
 router = APIRouter(prefix="/api/v1/wallets")
 
@@ -15,10 +16,15 @@ def wallet_balance(wallet_uuid: str, db: Session = Depends(get_db)):
     return WalletResponse(uuid=wallet.uuid, balance=wallet.balance)
 
 
-@router.post("/create_wallet/{wallet_uuid}", tags=["Creating wallets"], summary="Create wallet")
-def wallet_create(wallet_uuid: str, db: Session = Depends(get_db)):
+def create_uuid(length=36):
+    return str(uuid.uuid4().hex[:length])
+
+
+@router.post("/create_wallet/", tags=["Creating wallets"], summary="Create wallet", description="UUID is generated "
+                                                                                                "automatically")
+def wallet_create(db: Session = Depends(get_db)):
     try:
-        wallet = create_wallet(db, wallet_uuid)
+        wallet = create_wallet(db, create_uuid())
         return WalletResponse(uuid=wallet.uuid, balance=wallet.balance)
     except ValueError as e:
         return HTTPException(status_code=415, detail=str(e))

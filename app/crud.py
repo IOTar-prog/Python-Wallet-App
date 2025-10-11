@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select, update
 from .models import Wallet
+import uuid
 
 
 def get_wallet(db: Session, wallet_uuid: str):
@@ -38,4 +39,5 @@ def delete_wallet(db: Session, wallet_uuid: str):
     wallet = get_wallet(db, wallet_uuid)
     db.delete(wallet)
     db.commit()
+    db.refresh(wallet)
     return None
