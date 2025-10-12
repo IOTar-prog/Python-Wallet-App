@@ -1,7 +1,10 @@
 from sqlalchemy.orm import Session
-from sqlalchemy import select, update
+from sqlalchemy import select
 from .models import Wallet
-import uuid
+
+
+class WalletNotFoundError(Exception):
+    pass
 
 
 def get_wallet(db: Session, wallet_uuid: str):
@@ -19,7 +22,7 @@ def create_wallet(db: Session, wallet_uuid: str):
 def update_wallet_balance(db: Session, wallet_uuid: str, amount: float, operation: str):
     wallet = get_wallet(db, wallet_uuid)
     if not wallet:
-        wallet = create_wallet(db, wallet_uuid)
+        raise WalletNotFoundError
 
     if operation == "DEPOSIT":
         wallet.balance += amount
@@ -37,7 +40,8 @@ def update_wallet_balance(db: Session, wallet_uuid: str, amount: float, operatio
 
 def delete_wallet(db: Session, wallet_uuid: str):
     wallet = get_wallet(db, wallet_uuid)
+    if not wallet:
+        raise WalletNotFoundError
     db.delete(wallet)
     db.commit()
-    db.refresh(wallet)
     return None
