@@ -17,7 +17,11 @@ Wallet Service — это REST API для управления кошелька�
 ### ⚙️ Установка и запуск через Docker
 
 Собрать и запустить контейнеры:
-* *docker-compose up --build* 
+* *docker-compose up --build*
+
+Запуск тестов:
+* *docker compose exec web pytest -s -v*
+
 
 
 После запуска API будет доступен по адресу:
